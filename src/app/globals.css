@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(27, 94, 32, 0.08), transparent 45%),
+    radial-gradient(ellipse at 100% 10%, rgba(198, 40, 40, 0.07), transparent 40%),
+    radial-gradient(ellipse at 50% 110%, rgba(212, 175, 55, 0.1), transparent 50%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  /* Textured cream "paper slip" surface */
+  .paper {
+    background-color: #fff8ec;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.16 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    border: 1px solid #eedfc4;
+    box-shadow:
+      inset 0 0 30px rgba(196, 160, 105, 0.12),
+      0 12px 28px -14px rgba(74, 44, 23, 0.4);
+  }
+
+  .candy-stripe {
+    background: repeating-linear-gradient(-45deg, #c62828 0 12px, #fffdf9 12px 24px);
+  }
+
+  .btn-primary,
+  .btn-green,
+  .btn-gold,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-extrabold transition active:translate-y-1 active:shadow-none;
+  }
+  .btn-primary {
+    @apply bg-crimson text-snow;
+    box-shadow: 0 5px 0 0 #8e1b1b;
+  }
+  .btn-green {
+    @apply bg-evergreen text-snow;
+    box-shadow: 0 5px 0 0 #0f3d13;
+  }
+  .btn-gold {
+    @apply bg-gold px-4 py-2 text-cocoa;
+    box-shadow: 0 4px 0 0 #a8871f;
+  }
+  .btn-ghost {
+    @apply border-2 border-snow-deep bg-white py-2 text-cocoa;
+    box-shadow: 0 3px 0 0 #e8dcc4;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border-2 border-snow-deep bg-white px-4 py-3 text-base text-cocoa outline-none transition placeholder:text-cocoa/35 focus:border-evergreen focus:ring-4 focus:ring-evergreen/15;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-extrabold text-evergreen;
+  }
+
+  .badge {
+    @apply mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-extrabold;
+  }
+}
+
+/* Falling snow */
+@keyframes snowfall {
+  from {
+    transform: translateY(-5vh);
+  }
+  to {
+    transform: translateY(105vh);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(-12px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(12px) rotate(180deg);
+  }
+}
+.snowflake {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.snowflake-sway {
+  animation: sway ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.twinkle {
+  animation: twinkle 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .snowflake-sway,
+  .twinkle {
+    animation: none;
+  }
+  .snowflake {
+    display: none;
+  }
+}
